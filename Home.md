@@ -1,1 +1,0 @@
-Welcome to the html5-php wiki!
