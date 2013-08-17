@@ -7,7 +7,7 @@ The recommended installation approach is through [composer](http://getcomposer.o
 {
   "require" : {
     "masterminds/html5": "dev-master"
-  },
+  }
 }
 ```
 
