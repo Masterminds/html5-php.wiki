@@ -1,4 +1,4 @@
-The typical uses of html5-php are to parse html5 to a DOM or to turn a DOM into html5.
+The typical use of html5-php is to parse html5 to a DOM or to turn a DOM into html5.
 
 ## Parsing
 The three ways to easily parse html5 are html5 strings, html5 files, and html5 fragments.
