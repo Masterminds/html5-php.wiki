@@ -1,0 +1,27 @@
+A html5 document with errors can still be parsed and a DOM can be returned. Errors do not stop parsing. They are recorded as parser errors and the parser continues parsing. Some malformed html will cause parser errors and return a DOM looking different than you expect.
+
+If there are errors they are available on the returned DOM as an array on the `errors` property. For example:
+```
+$html = <<< 'HERE'
+<html>
+  <head>
+    <title>test</title>
+  </head>
+  <body>
+    <p>This is a test of the HTML5 parser.</p>
+  </body>
+</html>
+HERE;
+
+$dom = \HTML5::loadHTML($html);
+print_r($dom->errors);
+```
+Will produce the error:
+```
+Array
+(
+    [0] => Line 0, Col 0: No DOCTYPE specified.
+)
+```
+
+_Note: This parser is not a validating parser. To validate markup try the [w3 validator](http://validator.w3.org/)._
