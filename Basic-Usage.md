@@ -54,3 +54,36 @@ $string = \HTML5::saveHTML($dom);
 // $dom is either a DOMDocument, DOMDocumentFragment, or DOMNodeList.
 $string = \HTML5::save($dom, 'path/to/file.html');
 ```
+
+### Options
+There are default and call time options for the serializer. Default options can be retrieved using `\HTML5::options()` and set with `\HTML5::setOption($name, $value)`.
+
+#### Entity Encoding
+html5 has a [long list of entities to encode](http://www.w3.org/TR/html5/syntax.html#named-character-references) going beyond the typical use cases. These include characters like periods, commas, and thousands of other common characters. There is an option of whether to encode the entire list or whether to encode only the basics as done by [`htmlspecialchars`](http://www.php.net/manual/en/function.htmlspecialchars.php). The default is only the basic characters.
+
+To change the default value to encode all entities:
+```
+\HTML5::setOption('encode_entities', TRUE);
+```
+
+To encode all entities at call time:
+```
+// $dom is either a DOMDocument, DOMDocumentFragment, or DOMNodeList.
+$string = \HTML5::saveHTML($dom, array('encode_entities' => TRUE));
+```
+
+#### Output Rules
+The serializer (writer) has a rule set for writing elements. This is a configurable option and a class used needs to implement `\HTML5\Serializer\RulesInterface`. The default implementation is `\HTML5\Serializer\OutputRules` which writes out the DOM as is.
+
+Why would you want an alternative? html5 can have varied markup. For example, an output could generate minified html5 missing some closing tags and so forth.
+
+To change the default rule implementation:
+```
+\HTML5::setOption('output_rules', '\Namespace\Class');
+```
+
+To specify it at call time:
+```
+// $dom is either a DOMDocument, DOMDocumentFragment, or DOMNodeList.
+$string = \HTML5::saveHTML($dom, array('output_rules' => '\Namespace\Class'));
+```
