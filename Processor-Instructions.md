@@ -45,7 +45,7 @@ class foo implements InstructionProcessor {
 ```
 This class is really simple. Every time there is a processor instruction a counter is incremented. The element for the processor instruction is returned. The returned element is what is attached to the DOM. If a processing instruction wants to be replaced with a different element, that element should be returned.
 
-## Passing the instruction processor to the parser
+### Passing the instruction processor to the parser
 
 The instruction processor needs to be attached to the DOM tree builder to be used. To do this we need a custom parsing function. Because we already have the building blocks this is really quite simple.
 ```
