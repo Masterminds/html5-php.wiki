@@ -1,4 +1,4 @@
-In the XML specification, the idea of *processor instructions* was introduced. A processor instruction allows a document to contain instructions that are intended to be read by a processor and replaced. The PHP language itself is an example of a processor instruction.
+The idea of [processing instructions](http://www.w3.org/TR/REC-xml/#sec-pi) was introduced in the XML 1.0 specification and drifted into HTML via XHTML. A processor instruction allows a document to contain instructions that are intended to be read by a processor and replaced. The PHP language itself is an example of a processor instruction.
 
 When it came to the HTML5-PHP library, we opted to include support of processor instructions because they can be fruitfully used on the server side. To remain complaint with HTML5, which does not allow [processor instructions](https://en.wikipedia.org/wiki/Processing_Instruction), you should make sure to remove them from the document *before sending the document to a client.*
 
