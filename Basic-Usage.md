@@ -71,19 +71,3 @@ To encode all entities at call time:
 // $dom is either a DOMDocument, DOMDocumentFragment, or DOMNodeList.
 $string = \HTML5::saveHTML($dom, array('encode_entities' => TRUE));
 ```
-
-#### Output Rules
-The serializer (writer) has a rule set for writing elements. This is a configurable option and a class used needs to implement `\HTML5\Serializer\RulesInterface`. The default implementation is `\HTML5\Serializer\OutputRules` which writes out the DOM as is.
-
-Why would you want an alternative? html5 can have varied markup. For example, an output could generate minified html5 missing some closing tags and so forth.
-
-To change the default rule implementation:
-```
-\HTML5::setOption('output_rules', '\Namespace\Class');
-```
-
-To specify it at call time:
-```
-// $dom is either a DOMDocument, DOMDocumentFragment, or DOMNodeList.
-$string = \HTML5::saveHTML($dom, array('output_rules' => '\Namespace\Class'));
-```
