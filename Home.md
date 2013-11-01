@@ -7,3 +7,4 @@ html5-php is a html5 parser and serializer (writer) for PHP written in PHP. html
 * [[Parser Architecture|Parser-Architecture]]
 * [[Serializer (Writer) Architecture|Serializer-(Writer)-Architecture]]
 * [[Processor Instructions|Processor-Instructions]]
+* [[End User Submitted Markup|End-User-Submitted-Markup]]
