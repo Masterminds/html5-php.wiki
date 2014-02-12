@@ -19,3 +19,11 @@ install.
 
 ## Download
 If you need a package download for your own autoloader you can get it from the [release listing](https://github.com/Masterminds/html5-php/releases).
+
+## Autoloading
+If you load the library in a manner other other composer you'll need to use a PSR-0 compliant autoloader. Some autoloaders to consider using include:
+
+* [Symfony ClassLoader](https://github.com/symfony/ClassLoader)
+* [PSR-0 example loader](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-0.md#example-implementation)
+
+You can visit [a list of additional loaders](https://packagist.org/search/?q=autoloader).
