@@ -1,4 +1,14 @@
 The typical use of html5-php is to parse html5 to a DOM or to turn a DOM into html5.
+## Instantiating
+To create a new HTML5 parser just write
+```
+// composer autoload
+require "vendor/autoload.php";
+
+use Masterminds\HTML5;
+$html5 = new HTML5($options);
+```
+
 
 ## Parsing
 The three ways to easily parse html5 are html5 strings, html5 files, and html5 fragments.
@@ -19,7 +29,7 @@ $html = <<< 'HERE'
 HERE;
 
 // Parse the document. $dom is a DOMDocument.
-$dom = \HTML5::loadHTML($html);
+$dom = $html5->loadHTML($html);
 ```
 [`DOMDocument`](http://www.php.net/manual/en/class.domdocument.php) is the same object returned when parsing html4, xml, and xhtml with the built in tools from libxml.
 
@@ -27,7 +37,7 @@ $dom = \HTML5::loadHTML($html);
 Parsing a file or resource can happen without loading the markup to a string.
 ```
 // Parse the document. $dom is a DOMDocument.
-$dom = \HTML5::loadHTMLFile('path/to/file.html');
+$dom = $html5->loadHTMLFile('path/to/file.html');
 ```
 
 ### Parsing html5 fragments
@@ -36,7 +46,7 @@ $dom = \HTML5::loadHTMLFile('path/to/file.html');
 $fragment = "<p>This is a test of the HTML5 parser.</p>";
 
 // Parse the document. $dom is a DOMDocumentFragment.
-$dom = \HTML5::loadHTMLFragment($fragment);
+$dom = $html5->loadHTMLFragment($fragment);
 ```
 [`DOMDocumentFragment`](http://www.php.net/manual/en/class.domdocumentfragment.php) is similar to `DOMDocument` in that it is a container for elements. DOMDocumentFragments can be attached to DOMDocuments. When that happens all the children are moved to the DOMDocument.
 
@@ -46,28 +56,27 @@ The serializer can write DOMDocuments and DOMDocumentFragments to strings and fi
 ## Writing to a string
 ```
 // $dom is either a DOMDocument, DOMDocumentFragment, or DOMNodeList.
-$string = \HTML5::saveHTML($dom);
+$string = $html5->saveHTML($dom);
 ```
 
 ### Writing to a file
 ```
 // $dom is either a DOMDocument, DOMDocumentFragment, or DOMNodeList.
-$string = \HTML5::save($dom, 'path/to/file.html');
+$string = $html5->save($dom, 'path/to/file.html');
 ```
 
-### Options
-There are default and call time options for the serializer. Default options can be retrieved using `\HTML5::options()` and set with `\HTML5::setOption($name, $value)`.
 
 #### Entity Encoding
 html5 has a [long list of entities to encode](http://www.w3.org/TR/html5/syntax.html#named-character-references) going beyond the typical use cases. These include characters like periods, commas, and thousands of other common characters. There is an option of whether to encode the entire list or whether to encode only the basics as done by [`htmlspecialchars`](http://www.php.net/manual/en/function.htmlspecialchars.php). The default is only the basic characters.
 
 To change the default value to encode all entities:
 ```
-\HTML5::setOption('encode_entities', TRUE);
+$html5 = new HTML5(array('encode_entities' => TRUE));
+
 ```
 
 To encode all entities at call time:
 ```
 // $dom is either a DOMDocument, DOMDocumentFragment, or DOMNodeList.
-$string = \HTML5::saveHTML($dom, array('encode_entities' => TRUE));
+$string = $html5->saveHTML($dom, array('encode_entities' => TRUE));
 ```
