@@ -13,8 +13,8 @@ $html = <<< 'HERE'
 </html>
 HERE;
 
-$dom = \HTML5::loadHTML($html);
-print_r($dom->errors);
+$html5 = \HTML5::loadHTML($html);
+print_r($html->getErrors());
 ```
 Will produce the error:
 ```
