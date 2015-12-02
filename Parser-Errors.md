@@ -13,8 +13,9 @@ $html = <<< 'HERE'
 </html>
 HERE;
 
-$html5 = \HTML5::loadHTML($html);
-print_r($html->getErrors());
+$html5 = new HTML5();
+$dom = $html5->loadHTML($html);
+print_r($html5->getErrors());
 ```
 Will produce the error:
 ```
