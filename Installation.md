@@ -3,7 +3,7 @@ The html5 parser/serializer is [PSR-0](https://github.com/php-fig/fig-standards/
 ## Composer
 The recommended installation approach is through [composer](http://getcomposer.org/). To install, add `masterminds/html5` to your `composer.json` file:
 
-```
+```json
 {
   "require" : {
     "masterminds/html5": "dev-master"
