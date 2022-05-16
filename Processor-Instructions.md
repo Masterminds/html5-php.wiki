@@ -27,7 +27,7 @@ There is another way of handling processor instructions. You can process them at
 ### Using instruction processors
 
 Processing instructions can be useful when we act on them. For example, manipulating the DOM. The instruction processor takes an instruction and acts on it. An instruction processor is defined by the interface `\HTML5\InstructionProcessor` with a single method of `process`. For example, let's create a dummy counter.
-```
+```php
 <?php
 
 use \HTML5\InstructionProcessor
@@ -48,7 +48,7 @@ This class is really simple. Every time there is a processor instruction a count
 ### Passing the instruction processor to the parser
 
 The instruction processor needs to be attached to the DOM tree builder to be used. To do this we need a custom parsing function. Because we already have the building blocks this is really quite simple.
-```
+```php
 function my_parser(\HTML5\Parser\InputStream $input) {
 
   // Create an instance of the processing instruction.
