@@ -1,7 +1,7 @@
 A html5 document with errors can still be parsed and a DOM can be returned. Errors do not stop parsing. They are recorded as parser errors and the parser continues parsing. Some malformed html will cause parser errors and return a DOM looking different than you expect.
 
 If there are errors they are available on the returned DOM as an array on the `errors` property. For example:
-```
+```php
 $html = <<< 'HERE'
 <html>
   <head>
